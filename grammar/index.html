@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar in 14 days</title>
+<meta name="claude:search" content="A 14-day English grammar course and progress tracker. Each day has short lesson notes with examples, typed exercises that check your answers, speaking and mistake drills, spaced-repetition memory cards, a final self-test and a mistake notebook; progress fills in automatically. It looks like a school exercise book with blue grid paper and a red margin line. Also known as a study planner, habit tracker or flashcard deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encouraging, tidy, a study companion
+   IDEA: a Vietnamese school exercise book (vở ô li): grid paper, red margin, blue ink
+   PICTURE: the 14-day ribbon of squares that fill with ink as days are done, with the big % beside it
+   COLOUR and TYPE: paper white, ink blue, margin red as the one accent; Be Vietnam Pro + Patrick Hand for hand-written marks
+   LAYOUT: header + ribbon first, tabs, one calm column of the active view */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#10152a);--ink:light-dark(#18204a,#e6e9f7);--blue:light-dark(#2343c9,#8fa6ff);--soft:light-dark(#e8edff,#1d2647);--grid:light-dark(#dfe6fb,#1a2242);--red:light-dark(#d8333a,#ff7a7f);--mute:light-dark(#5b6283,#a3a9c8);--line:light-dark(#cfd6ee,#2c3660);--card:light-dark(#ffffff,#151c36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px;border-left:2px solid var(--red);background:transparent}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.hand{font-family:"Patrick Hand",cursive}
+.sub{color:var(--mute);margin:0 0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ribbon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sq{aspect-ratio:1;border:2px solid var(--blue);border-radius:8px;display:grid;place-items:center;font:700 16px "Be Vietnam Pro";color:var(--blue);background:var(--card);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.sq i{position:absolute;inset:auto 0 0 0;background:var(--blue);opacity:.22;height:var(--f)}
+.sq.full{background:var(--blue);color:var(--card)}.sq.full i{display:none}
+.sq.today{outline:3px solid var(--red);outline-offset:2px}
+.sq.sel{box-shadow:0 0 0 3px var(--soft) inset}
+.big{text-align:center}.big b{display:block;font:700 clamp(44px,8vw,72px)/1 "Patrick Hand";color:var(--blue)}.big span{color:var(--mute);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;color:var(--mute);font-size:14px}.stats strong{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+nav button,.btn{font:500 16px "Be Vietnam Pro";min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+nav button[aria-selected=true],.btn.pri{background:var(--blue);color:var(--card)}
+.btn.red{border-color:var(--red);color:var(--red)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.task:last-child{border:0}
+.task input{width:24px;height:24px;margin-top:2px;accent-color:var(--blue);flex:none}
+.task label{cursor:pointer}.task b{display:block}.task small{color:var(--mute);display:block}
+.task.done b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.pill{background:var(--soft);color:var(--blue);border-radius:999px;padding:2px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+td.n{white-space:nowrap;text-align:right}
+.flash{border:2px solid var(--blue);border-radius:14px;padding:28px 20px;min-height:200px;display:grid;place-items:center;text-align:center;background:var(--card)}
+.flash .q{font-size:22px;font-weight:500}.flash .a{font:24px/1.3 "Patrick Hand";color:var(--red);margin-top:14px}
+.ok{color:var(--blue);font-weight:700}.no{color:var(--red);font-weight:700}
+input[type=text],input[type=date],textarea{font:16px "Be Vietnam Pro";padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:44px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.note{font-size:14px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--blue);min-height:32px}
+ol.test li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ans{font-family:"Patrick Hand";font-size:20px;color:var(--red)}
+.empty{color:var(--mute);text-align:center;padding:24px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.sq i{transition:height .4s ease}}
+
+.sec{margin-top:28px;padding-top:20px;border-top:2px solid var(--soft)}
+.sec h3{font-size:20px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{font:500 13px "Be Vietnam Pro";padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--blue)}
+.badge.ok{background:var(--blue);color:var(--card)}
+.sum{display:grid;gap:6px;margin:8px 0 0}
+.sum button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;font:16px "Be Vietnam Pro";background:none;border:0;border-bottom:1px dashed var(--line);padding:10px 2px;color:var(--ink);cursor:pointer;min-height:44px}
+.sum .st{font-family:"Patrick Hand";font-size:20px;color:var(--mute);white-space:nowrap}.sum .st.ok{color:var(--blue)}
+.lesson{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:var(--bg)}
+.lesson h4{margin:0;font-size:18px}.lesson .vi{color:var(--mute);font-size:14px;margin:0 0 8px}
+.lesson ul{margin:8px 0;padding-left:20px}.lesson li{margin:6px 0}
+.ex{display:grid;gap:4px;margin-top:10px}.ex div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ex b{font-family:"Patrick Hand";font-size:20px;font-weight:400;color:var(--blue)}.ex span{color:var(--mute);font-size:14px}
+.it{padding:12px 0;border-bottom:1px dashed var(--line)}
+.it .p{margin-bottom:6px}
+.it .row input{flex:1 1 220px}
+.it.ok input{border-color:var(--blue);background:var(--soft)}
+.fb{font-size:14px;min-height:20px;margin-top:4px}.fb .model{font-family:"Patrick Hand";font-size:20px;color:var(--red)}
+.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.link{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:4px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<a href="../" style="position:fixed;top:10px;left:12px;font:500 13px 'Be Vietnam Pro',sans-serif;color:var(--blue);text-decoration:none;z-index:50">&larr; Home</a>
+<div class="wrap">
+  <h1>Grammar in 14 days</h1>
+  <p class="sub">Learn each lesson of <em>Ngữ pháp tiếng Anh qua những câu quen thuộc</em> here, practise with exercises that check your answers, and your progress fills in by itself. <span id="sync" class="note"></span></p>
+  <section class="hero" aria-label="Progress">
+    <div>
+      <div class="ribbon" id="ribbon"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="big"><b id="pct">0%</b><span>of the plan done</span></div>
+  </section>
+  <nav role="tablist" id="tabs">
+    <button data-v="day" aria-selected="true">Today's lesson</button>
+    <button data-v="cards">Memory cards</button>
+    <button data-v="final">Final check</button>
+    <button data-v="mist">Mistake notebook</button>
+    <button data-v="set">Settings</button>
+  </nav>
+  <main class="panel" id="view"></main>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const L=window.G.LESSONS,U=window.G.UNITS,WR=window.G.WRITE;
+const DL={1:[1,2],2:[3,4],3:[5,6],4:[7],5:[8],6:[9,10],7:"c1",8:[11],9:[12],10:[13,14],11:[15,16],12:["R"],13:"c2",14:"fin"};
+const DU={1:[1],2:[1],3:[2],4:[3],5:[3],6:[3],7:[1,2,3],8:[4],9:[4],10:[4,5],11:[5],12:[5],13:[1,2,3,4,5],14:[]};
+const BOOK={1:"Diagnostic 1–6 (p. 3, answers p. 24), exercises 1a–1d and 2a–2d",2:"Exercises 3a–3d and 4a–4d",3:"Exercises 5a–5d and 6a–6d",4:"Exercises 7a–7d",5:"Exercises 8a–8d and learn 10 verbs from the table on p. 21",6:"Exercises 9a–9d and 10a–10d",7:"Review questions 1–8 (p. 22–23, answers p. 30–31) and redo the 6 diagnostic items",8:"Exercises 11a–11d",9:"Exercises 12a–12d",10:"Exercises 13a–13d and 14a–14d",11:"Exercises 15a–15d and 16a–16d",12:"Read the tables on p. 20–21 and finish the irregular verb list",13:"Review questions 9–12 and the message task (p. 22–23)",14:"Redo the book exercises for any lesson you got wrong in the final check"};
+const TITLES={c1:"Checkpoint 1: Lessons 1–10",c2:"Checkpoint 2: Lessons 11–16 and the reference tables",fin:"Final check"};
+const CARDS=[[1,"\"Mình mệt\" in English?","I'm tired. (be is needed before adjectives)"],[1,"be with: I / she / they","am / is / are"],[2,"Habit with he/she/it: \"She ___ (go) to work at 8.\"","goes (add -s/-es)"],[2,"Where does usually go?","Before a normal verb (I usually walk), after be (I'm usually late)"],[3,"Question with a normal verb: \"___ she work here?\"","Does (and the verb stays base: work)"],[3,"\"Ai gọi Mai?\" vs \"Mai gọi ai?\"","Who calls Mai? / Who does Mai call?"],[4,"\"Is this bag your / yours?\"","yours (it replaces \"your bag\")"],[4,"its vs it's","its = của nó; it's = it is"],[5,"a or an: ___ hour / ___ university","an hour / a university (by sound)"],[5,"how many or how much: rice, eggs, money","how much rice, how many eggs, how much money"],[6,"\"Có một con mèo dưới ghế\"","There's a cat under the chair. (not \"have\")"],[6,"at / on / in: 8 o'clock, Monday, June","at 8 o'clock, on Monday, in June"],[7,"\"Look! He ___ (fix) my bike.\"","is fixing (happening now)"],[7,"\"I'm knowing\" or \"I know\"?","I know (know, like, need, want: no -ing)"],[8,"Past question: \"Did you ___ (go)?\"","go (base verb after did)"],[8,"Past of: go, eat, find, have, take","went, ate, found, had, took"],[9,"A plan already decided: \"I ___ make a cake.\"","I'm going to make a cake."],[9,"Decided right now: \"That box is heavy. I ___ carry it.\"","I'll carry it."],[10,"\"Bạn đã bao giờ… chưa?\"","Have you ever + V3? (Have you ever eaten…?)"],[10,"since or for: 2020 / three years","since 2020 / for three years"],[11,"\"She can ___ (sing).\"","sing (base verb, no to, no -s)"],[11,"mustn't vs don't have to","mustn't = cấm; don't have to = không bắt buộc"],[12,"\"He drives ___ (careful).\"","carefully (adverb tells how)"],[12,"\"I'm bored\" vs \"I'm boring\"","bored = mình thấy chán; boring = mình tẻ nhạt"],[13,"want / enjoy / can + make","want to make, enjoy making, can make"],[13,"\"Mình ra chợ để mua giấy\"","I went to the market to buy paper."],[14,"Because …, so …?","Use only one: because OR so"],[14,"\"If it ___ (rain) tomorrow, I'll stay home.\"","rains (present after if/when)"],[15,"Passive form","be + V3 (is cleaned, was sent, will be repaired)"],[15,"\"Someone stole my bike\" in the passive","My bike was stolen."],[16,"who or which: a person / a thing","who = person, which = thing, that = both"],[16,"Drop that? \"The cup that I broke\" / \"The cup that broke\"","Yes in the first (The cup I broke); no in the second"]];
+const LDAY={1:1,2:1,3:2,4:2,5:3,6:3,7:4,8:5,9:6,10:6,11:8,12:9,13:10,14:10,15:11,16:11};
+const TEST=[["Fill in am/is/are: My parents ___ teachers. I ___ at work now.","are, am"],["Correct: He watchs TV and studys at night.","He watches TV and studies at night."],["Correct, then short \"no\" answer: Does she likes coffee?","Does she like coffee? No, she doesn't."],["This isn't my bag. Is it (your / yours)? Give it to (she / her).","yours, her"],["much/many: How ___ water do we need? How ___ bottles do we have?","much, many"],["See you ___ Saturday ___ 10 a.m. ___ the bus stop.","on, at, at"],["Correct both: I'm knowing the answer. Look! It rains.","I know the answer. Look! It's raining."],["Negative and question of: She went home early.","She didn't go home early. Did she go home early?"],["The phone rings: (I'll / I'm going to) answer it.","I'll answer it."],["since/for: I have worked here ___ 2023. She has worked there ___ three years.","since, for"],["mustn't / don't have to: You ___ pay, it's free. You ___ smoke in the building.","don't have to, mustn't"],["She sings (beautiful / beautifully). The film was so (bored / boring).","beautifully, boring"],["I finished (to write / writing) the report. I went out (to buy / buying) milk.","writing, to buy"],["Correct both: Although it was cold, but we swam. If it will rain tomorrow, I'll stay home.","Although it was cold, we swam. If it rains tomorrow, I'll stay home."],["Passive: They built this bridge in 1990.","This bridge was built in 1990."],["Join with who: I met a man. He speaks five languages.","I met a man who speaks five languages."]];
+const GAPS=[1,3,7,14];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>{const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const CON={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","there's":"there is","that's":"that is","what's":"what is","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","don't":"do not","doesn't":"does not","didn't":"did not","won't":"will not","can't":"cannot","mustn't":"must not","haven't":"have not","hasn't":"has not","shouldn't":"should not","couldn't":"could not","i'll":"i will","you'll":"you will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will","it'll":"it will","i've":"i have","you've":"you have","we've":"we have","they've":"they have","'ll":"will","'m":"am"};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9'à-ỹ ]+/g," ").replace(/\s+/g," ").trim().split(" ").map(w=>CON[w]||w).join(" ").replace(/\bcan not\b/g,"cannot");
+const match=(v,a)=>a.split("|").some(x=>norm(x)===norm(v)&&norm(v)!=="");
+const BLANK=()=>({start:today(),done:{},cards:{},mist:[],final:{},ans:{},tr:{},read:{},writing:{}});
+let S=BLANK();
+let view="day",sel=null,deck=[],flip=false,doc=null;
+const KEY="grammar14-v1";
+const fill=o=>Object.assign(BLANK(),o||{});
+try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l)S=fill(l)}catch(e){}
+const dayNo=()=>{const n=Math.floor((parse(today())-parse(S.start))/864e5)+1;return Math.min(14,Math.max(1,n))};
+const canSpeak="speechSynthesis" in window;
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const spoken=(q,a)=>q.includes("___")?q.replace(/\s*\([^)]*\)/g,"").replace("___",a.split("|")[0]):a.split("|")[0];
+// ---------- what each day contains ----------
+function lessonsOf(k){const d=DL[k];if(Array.isArray(d))return d;if(d==="c1")return [1,2,3,4,5,6,7,8,9,10];if(d==="c2")return [11,12,13,14,15,16,"R"];return []}
+function warmItems(k){const ls=[];for(const g of [1,3,7]){const d=DL[k-g];if(Array.isArray(d))ls.push(...d)}
+ const out=[];for(const id of ls){const q=L[id].q;for(const j of [k%q.length,(k+3)%q.length]){if(out.length<6&&!out.some(o=>o.key==="w"+k+"-"+id+"-"+j))out.push({key:"w"+k+"-"+id+"-"+j,q:q[j][0],a:q[j][1],l:id})}}return out}
+function pracItems(k){const d=DL[k],out=[];
+ if(Array.isArray(d)){for(const id of d)L[id].q.forEach((x,j)=>out.push({key:"p"+k+"-"+id+"-"+j,q:x[0],a:x[1],l:id}))}
+ else if(d==="c1"){for(let id=1;id<=10;id++)for(const j of [0,1])out.push({key:"p"+k+"-"+id+"-"+j,q:L[id].q[j][0],a:L[id].q[j][1],l:id})}
+ else if(d==="c2"){for(const id of [11,12,13,14,15,16,"R"])for(const j of [0,1])out.push({key:"p"+k+"-"+id+"-"+j,q:L[id].q[j][0],a:L[id].q[j][1],l:id});for(let id=1;id<=10;id++)out.push({key:"p"+k+"-"+id+"-2",q:L[id].q[2][0],a:L[id].q[2][1],l:id})}
+ return out}
+function drillItems(k){const us=DU[k],f=[],t=[],many=us.length>1,cap=us.length>3?3:4;
+ for(const u of us){U[u].f.slice(0,many?cap:99).forEach((x,j)=>f.push({key:"f"+k+"-"+u+"-"+j,q:x[0],a:x[1],u}));if(!many)U[u].t.forEach((x,j)=>t.push({key:"t"+k+"-"+u+"-"+j,q:x[0],a:x[1],u}))}
+ return {f,t}}
+const sentences=s=>(String(s||"").match(/[^.!?]*[a-zA-Z][^.!?]*[.!?]/g)||[]).length;
+function tasks(k){
+ const T=[],leg=id=>!!S.done[k+id],w=warmItems(k),p=pracItems(k),dr=drillItems(k),fin=DL[k]==="fin";
+ const cnt=a=>a.filter(i=>S.ans[i.key]).length;
+ if(w.length)T.push({id:"w",n:"Warm-up review",d:leg("w")||cnt(w)===w.length,s:cnt(w)+"/"+w.length});
+ if(!fin)T.push({id:"s",n:typeof DL[k]==="string"?"Review the notes":"Learn the lesson",d:leg("s")||!!S.read["d"+k],s:S.read["d"+k]?"read":"to read"});
+ if(fin){const m=Object.keys(S.final).length;T.push({id:"x",n:"Final test",d:leg("x")||m===16,s:m+"/16 marked"})}
+ else T.push({id:"x",n:"Practice exercises",d:leg("x")||cnt(p)===p.length,s:cnt(p)+"/"+p.length});
+ const ns=sentences(S.writing[k]);T.push({id:"m",n:"Write your own sentences",d:leg("m")||ns>=3,s:ns+" sentence"+(ns===1?"":"s")});
+ if(dr.f.length){const a=cnt(dr.f)+dr.t.filter(i=>S.tr[i.key]===true).length,tot=dr.f.length+dr.t.length;T.push({id:"u",n:"Speaking and mistake drills",d:leg("u")||a===tot,s:a+"/"+tot})}
+ T.push({id:"b",n:"Book exercises (PDF)",d:!!S.done[k+"b"],s:S.done[k+"b"]?"done":"tick when done"});
+ return T}
+const dayFrac=k=>{const t=tasks(k);return t.filter(x=>x.d).length/t.length};
+// ---------- saving ----------
+const syncEl=document.getElementById("sync");let tmr=null,pending=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(!doc)return;pending=true;clearTimeout(tmr);tmr=setTimeout(()=>{tmr=null;doc.set(JSON.parse(JSON.stringify(S))).then(()=>{if(!tmr)pending=false;syncEl.textContent="Saved to your account."}).catch(()=>{if(!tmr)pending=false;syncEl.textContent="Saved on this device only."})},700)}
+// ---------- cards ----------
+function unlocked(){const n=dayNo();return CARDS.map((c,i)=>i).filter(i=>LDAY[CARDS[i][0]]<=n||S.cards[i])}
+function due(){const t=today();return unlocked().filter(i=>{const r=S.cards[i];return !r||(r.box<5&&r.due<=t)})}
+// ---------- header ----------
+function top(){
+ const n=dayNo();
+ document.getElementById("ribbon").innerHTML=Array.from({length:14},(x,i)=>{const k=i+1,f=dayFrac(k);return `<button class="sq${f===1?" full":""}${k===n?" today":""}${k===(sel||n)?" sel":""}" data-d="${k}" style="--f:${Math.round(f*100)}%" aria-label="Day ${k}, ${Math.round(f*100)}% done"><i></i>${k}</button>`}).join("");
+ let tot=0;for(let k=1;k<=14;k++)tot+=dayFrac(k);
+ document.getElementById("pct").textContent=Math.round(tot/14*100)+"%";
+ const learned=Object.values(S.cards).filter(r=>r.box>=4).length,fs=Object.values(S.final).filter(v=>v===true).length;
+ document.getElementById("stats").innerHTML=`<span>Today is <strong>day ${n}</strong></span><span><strong>${due().length}</strong> cards due</span><span><strong>${learned}</strong>/32 cards learned</span><span>Final test <strong>${fs}</strong>/16</span><span><strong>${S.mist.length}</strong> mistakes logged</span>`;
+}
+// ---------- day view ----------
+function itemHTML(i){const ok=!!S.ans[i.key];
+ return `<div class="it${ok?" ok":""}" data-k="${esc(i.key)}" data-a="${esc(i.a)}" data-q="${esc(i.q)}"><div class="p">${esc(i.q)}</div><div class="row"><input type="text" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false" value="${ok?esc(i.a.split("|")[0]):""}"${ok?" readonly":""}>${ok?"":`<button class="btn pri sm" data-act="check">Check</button><button class="btn sm" data-act="show">Show answer</button>`}${canSpeak?`<button class="btn sm" data-act="say">Listen</button>`:""}</div><div class="fb">${ok?`<span class="ok">Correct.</span>`:""}</div></div>`}
+function trHTML(i){const v=S.tr[i.key];
+ return `<div class="it${v===true?" ok":""}" data-tk="${esc(i.key)}" data-a="${esc(i.a)}"><div class="p">${esc(i.q)}</div><div class="row"><input type="text" aria-label="Your English" placeholder="Say it aloud, then type it" autocomplete="off"><button class="btn sm" data-act="model">Show model</button>${canSpeak?`<button class="btn sm" data-act="say2">Listen</button>`:""}</div><div class="fb">${v!==undefined?modelHTML(i.a,v):""}</div></div>`}
+const modelHTML=(a,v)=>`<div class="model">${esc(a)}</div><div class="row" style="margin-top:6px"><button class="btn sm${v===true?" pri":""}" data-act="got">I got it</button><button class="btn red sm${v===false?" pri":""}" data-act="notyet">Not yet</button></div>`;
+function lessonHTML(id){const x=L[id];
+ return `<article class="lesson"><h4>${id==="R"?"Reference":"Bài "+id}: ${esc(x.t)}</h4><p class="vi">${esc(x.vi)} · PDF page ${esc(x.p)}</p><ul>${x.r.map(r=>`<li>${r}</li>`).join("")}</ul><div class="ex">${x.e.map(e=>`<div><b>${esc(e[0])}</b><span>${esc(e[1])}</span>${canSpeak?`<button class="link" data-say="${esc(e[0])}">Listen</button>`:""}</div>`).join("")}</div></article>`}
+function summaryHTML(k){return tasks(k).map(t=>`<button data-jump="${t.id}"><span>${t.n}</span><span class="st${t.d?" ok":""}">${t.d?"✓ done":esc(t.s)}</span></button>`).join("")}
+function vDay(){
+ const k=sel||dayNo(),d=DL[k],ls=lessonsOf(k),w=warmItems(k),p=pracItems(k),dr=drillItems(k);
+ const title=Array.isArray(d)?d.map(id=>id==="R"?"Reference tables":"Bài "+id+": "+L[id].t).join(" · "):TITLES[d];
+ let h=`<div class="row" style="justify-content:space-between"><h2>Day ${k}${k===dayNo()?" · today":""}</h2><span class="hand" style="font-size:22px;color:var(--blue)">${parse(addDays(S.start,k-1)).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}</span></div>
+ <p style="margin:0 0 6px"><b>${esc(title)}</b></p><div class="sum" id="sum">${summaryHTML(k)}</div>`;
+ if(w.length)h+=`<section class="sec" id="sec-w"><h3>Warm-up review</h3><p class="note">Questions from lessons you studied 1, 3 and 7 days ago. Answer from memory.</p>${w.map(itemHTML).join("")}</section>`;
+ if(ls.length)h+=`<section class="sec" id="sec-s"><h3>${typeof d==="string"?"Review the notes":"Learn"}</h3><p class="note">Read each rule, say the examples aloud, and open the PDF page for the full explanation.</p>${ls.map(lessonHTML).join("")}<button class="btn${S.read["d"+k]?" pri":""}" data-act="read">${S.read["d"+k]?"✓ Studied":"I've studied these notes"}</button></section>`;
+ if(d==="fin")h+=`<section class="sec" id="sec-x"><h3>Final test</h3>${finalHTML()}</section>`;
+ else h+=`<section class="sec" id="sec-x"><h3>Practice</h3><p class="note">Type the missing word or the whole corrected sentence. Contractions like don't or do not both count.</p>${p.map(itemHTML).join("")}</section>`;
+ h+=`<section class="sec" id="sec-m"><h3>Write your own sentences</h3><p class="note">${esc(WR[k])} Write at least 3 sentences, then read them aloud.</p><textarea id="wr" rows="5" aria-label="Your sentences">${esc(S.writing[k]||"")}</textarea></section>`;
+ if(dr.f.length)h+=`<section class="sec" id="sec-u"><h3>Speaking and mistake drills</h3><p class="note">${DU[k].map(u=>esc(U[u].n)).join(" · ")}. Say each answer out loud first, then type it.</p><h4>Fix the mistake</h4>${dr.f.map(i=>itemHTML({...i,q:i.q})).join("")}${dr.t.length?`<h4 style="margin-top:18px">Say it in English</h4>${dr.t.map(trHTML).join("")}`:""}</section>`;
+ h+=`<section class="sec" id="sec-b"><h3>Book exercises</h3><div class="task${S.done[k+"b"]?" done":""}"><input type="checkbox" id="bk" data-t="${k}b"${S.done[k+"b"]?" checked":""}><label for="bk"><b>${esc(BOOK[k])}</b><small>Do these in the PDF and check them on the answer pages.</small></label></div></section>`;
+ h+=`<div class="row" style="margin-top:22px"><button class="btn" data-go="${k-1}"${k===1?" disabled":""}>Previous day</button><button class="btn" data-go="${k+1}"${k===14?" disabled":""}>Next day</button>${k!==dayNo()?`<button class="btn" data-go="0">Back to today</button>`:""}</div>`;
+ return h}
+function refresh(){top();const s=document.getElementById("sum");if(s)s.innerHTML=summaryHTML(sel||dayNo())}
+// ---------- other views ----------
+function vCards(){
+ if(!deck.length)return `<h2>Memory cards</h2><p class="empty">No cards are due right now. ${unlocked().length<32?"New cards unlock as you reach each lesson's day.":"You have reviewed everything."}</p>${tableCards()}`;
+ const i=deck[0],c=CARDS[i];
+ return `<div class="row" style="justify-content:space-between"><h2>Memory cards</h2><span class="note">${deck.length} left · Bài ${c[0]}</span></div>
+ <div class="flash"><div><div class="q">${esc(c[1])}</div>${flip?`<div class="a">${esc(c[2])}</div>`:`<p class="note">Say the answer out loud first.</p>`}</div></div>
+ <div class="row" style="margin-top:14px;justify-content:center">${flip?`<button class="btn red" data-c="miss">I missed it</button><button class="btn pri" data-c="ok">I got it</button>`:`<button class="btn pri" data-c="flip">Show answer</button>`}</div>${tableCards()}`}
+function tableCards(){
+ const rows=unlocked().map(i=>{const r=S.cards[i];return `<tr><td>${i+1}</td><td>${esc(CARDS[i][1])}</td><td>${r?(r.box>=5?"Learned":"Step "+r.box+" of 4"):"New"}</td><td class="n">${r&&r.box<5?esc(r.due):""}</td></tr>`}).join("");
+ return `<details style="margin-top:18px"><summary>All unlocked cards (${unlocked().length}/32)</summary><table class="stack"><thead><tr><th>#</th><th>Card</th><th>Status</th><th>Next review</th></tr></thead><tbody>${rows}</tbody></table></details>`}
+function finalHTML(){
+ return `<p class="note">Answer each one out loud or on paper, open the answer, then mark yourself. 15–16: mastered. 12–14: redo the missed lessons. Under 12: repeat those units.</p>
+ <ol class="test">${TEST.map((t,i)=>{const v=S.final[i];return `<li><div>${esc(t[0])} <span class="note">(Bài ${i+1})</span></div><details><summary>Answer</summary><div class="ans">${esc(t[1])}</div></details><div class="row"><button class="btn sm${v===true?" pri":""}" data-f="${i}" data-v="1">Right</button><button class="btn red sm${v===false?" pri":""}" data-f="${i}" data-v="0">Wrong</button></div></li>`}).join("")}</ol>
+ <button class="btn" data-f="reset">Clear my marks</button>`}
+function vMist(){
+ return `<h2>Mistake notebook</h2><p class="note">Wrong answers you save from the exercises land here. Add your own too, and read the list aloud on review days.</p>
+ <form id="mf" class="grid2"><input type="text" id="mw" placeholder="What I said" aria-label="What I said" required><input type="text" id="mr" placeholder="Correct sentence" aria-label="Correct sentence" required><input type="text" id="mu" placeholder="Rule or note" aria-label="Rule"><button class="btn pri" type="submit">Add</button></form>
+ ${S.mist.length?`<table class="stack" style="margin-top:14px"><thead><tr><th>Wrong</th><th>Right</th><th>Note</th><th></th></tr></thead><tbody>${S.mist.map((m,i)=>`<tr><td class="no">${esc(m.w)}</td><td class="ok">${esc(m.r)}</td><td>${esc(m.u||"")}</td><td><button class="btn red sm" data-m="${i}">Delete</button></td></tr>`).join("")}</tbody></table>`:`<p class="empty">No mistakes logged yet.</p>`}`}
+function vSet(){
+ return `<h2>Settings</h2><label for="sd"><b>Day 1 of my plan</b></label><p class="note">Changing this moves which day counts as today. Your progress stays.</p><input type="date" id="sd" value="${esc(S.start)}" style="max-width:240px">
+ <p class="note" style="margin-top:20px">Progress is saved to your Claude account when you are signed in, and on this device as a backup.</p>
+ <button class="btn red" id="wipe">Reset all progress</button>`}
+function render(){top();const el=document.getElementById("view");
+ el.innerHTML=view==="day"?vDay():view==="cards"?vCards():view==="final"?`<h2>Final check</h2>${finalHTML()}`:view==="mist"?vMist():vSet();
+ for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.v===view)}
+// ---------- events ----------
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;if(view==="cards"){deck=due();flip=false}render()});
+document.getElementById("ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;sel=+b.dataset.d;view="day";render();document.getElementById("view").scrollIntoView({behavior:"smooth",block:"start"})});
+const V=document.getElementById("view");
+function check(it){const inp=it.querySelector("input"),a=it.dataset.a,fb=it.querySelector(".fb");
+ if(match(inp.value,a)){S.ans[it.dataset.k]=1;it.classList.add("ok");inp.readOnly=true;for(const b of it.querySelectorAll('[data-act="check"],[data-act="show"]'))b.remove();fb.innerHTML=`<span class="ok">Correct.</span>`;save();refresh();
+  const nx=it.nextElementSibling;if(nx&&nx.classList.contains("it")){const ni=nx.querySelector("input:not([readonly])");if(ni)ni.focus()}}
+ else if(inp.value.trim()){fb.innerHTML=`<span class="no">Not quite.</span> Try again, or show the answer. <button class="link" data-act="log">Save to mistake notebook</button>`}}
+V.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".it[data-k] input")){e.preventDefault();check(e.target.closest(".it"))}});
+V.addEventListener("input",e=>{if(e.target.id==="wr"){S.writing[sel||dayNo()]=e.target.value;save();refresh()}});
+V.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.t){if(t.checked)S.done[t.dataset.t]=true;else delete S.done[t.dataset.t];t.closest(".task").classList.toggle("done",t.checked);save();refresh()}
+ if(t.id==="sd"&&t.value){S.start=t.value;sel=null;save();render()}});
+V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=b.closest(".it");
+ if(b.dataset.say){say(b.dataset.say);return}
+ if(b.dataset.jump){const s=document.getElementById("sec-"+b.dataset.jump);if(s)s.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const act=b.dataset.act;
+ if(act==="check"){check(it);return}
+ if(act==="show"){it.querySelector(".fb").innerHTML=`Answer: <span class="model">${esc(it.dataset.a.split("|").join("  /  "))}</span> Type it to finish this item.`;it.querySelector("input").focus();return}
+ if(act==="say"){say(spoken(it.dataset.q,it.dataset.a));return}
+ if(act==="say2"){say(it.dataset.a);return}
+ if(act==="log"){const inp=it.querySelector("input");S.mist.unshift({w:inp.value.trim(),r:it.dataset.a.split("|")[0],u:it.dataset.q||"",t:new Date().toISOString()});save();refresh();b.replaceWith(Object.assign(document.createElement("span"),{textContent:"Saved."}));return}
+ if(act==="model"){const v=S.tr[it.dataset.tk];it.querySelector(".fb").innerHTML=modelHTML(it.dataset.a,v);return}
+ if(act==="got"||act==="notyet"){S.tr[it.dataset.tk]=act==="got";it.classList.toggle("ok",act==="got");it.querySelector(".fb").innerHTML=modelHTML(it.dataset.a,act==="got");save();refresh();return}
+ if(act==="read"){const k=sel||dayNo();S.read["d"+k]=!S.read["d"+k];b.classList.toggle("pri",S.read["d"+k]);b.textContent=S.read["d"+k]?"✓ Studied":"I've studied these notes";save();refresh();return}
+ if(b.dataset.go!==undefined){sel=+b.dataset.go||null;render();V.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(b.dataset.c==="flip"){flip=true;render();return}
+ if(b.dataset.c){const i=deck.shift(),r=S.cards[i]?{...S.cards[i]}:{box:0};
+  if(b.dataset.c==="ok"){r.box=Math.min(5,r.box+1);r.due=r.box<5?addDays(today(),GAPS[r.box-1]):""}else{r.box=1;r.due=addDays(today(),1)}
+  S.cards[i]=r;flip=false;save();render();return}
+ if(b.dataset.f==="reset"){S.final={};save();render();return}
+ if(b.dataset.f){S.final[b.dataset.f]=b.dataset.v==="1";save();render();return}
+ if(b.dataset.m){S.mist.splice(+b.dataset.m,1);save();render();return}
+ if(b.id==="wipe"){if(b.dataset.sure){S=fill({start:S.start});save();render()}else{b.dataset.sure="1";b.textContent="Tap again to erase everything"}}});
+V.addEventListener("submit",e=>{e.preventDefault();const w=document.getElementById("mw").value.trim(),r=document.getElementById("mr").value.trim(),u=document.getElementById("mu").value.trim();if(!w||!r)return;S.mist.unshift({w,r,u,t:new Date().toISOString()});save();render()});
+render();
+(async()=>{try{
+ if(!window.claude||!claude.use){syncEl.textContent="Saved on this device.";return}
+ const db=await claude.use("db"),user=await claude.use("user");
+ if(!db||!user){syncEl.textContent="Saved on this device.";return}
+ const id=await user.id();if(!id){syncEl.textContent="Saved on this device.";return}
+ const ref=db.doc("data/users/"+id+"/progress");
+ const to=setTimeout(()=>{syncEl.textContent="Could not reach your account; saving on this device."},10000);
+ let first=true;
+ ref.onSnapshot(s=>{clearTimeout(to);doc=ref;syncEl.textContent="Saved to your account.";
+  if(s.exists&&!pending){S=fill(JSON.parse(JSON.stringify(s.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+   if(first)render();else refresh()}
+  first=false},()=>{clearTimeout(to);syncEl.textContent="Saved on this device only."});
+}catch(e){syncEl.textContent="Saved on this device."}})();
+}
+</script>
+</body>
+</html>
