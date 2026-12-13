@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday phrases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Same exercise-book look as the grammar module: grid paper, red margin, blue ink. */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#10152a);--ink:light-dark(#18204a,#e6e9f7);--blue:light-dark(#2343c9,#8fa6ff);--soft:light-dark(#e8edff,#1d2647);--grid:light-dark(#dfe6fb,#1a2242);--red:light-dark(#d8333a,#ff7a7f);--mute:light-dark(#5b6283,#a3a9c8);--line:light-dark(#cfd6ee,#2c3660);--card:light-dark(#ffffff,#151c36)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px;border-left:2px solid var(--red)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+.hand{font-family:"Patrick Hand",cursive}
+.sub{color:var(--mute);margin:0 0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ribbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sq{border:2px solid var(--blue);border-radius:10px;padding:10px 8px;text-align:left;font:500 14px/1.3 "Be Vietnam Pro";color:var(--blue);background:var(--card);cursor:pointer;position:relative;overflow:hidden;min-height:72px}
+.sq b{display:block;font:22px/1 "Patrick Hand";margin-bottom:4px;position:relative}.sq span{position:relative}
+.sq i{position:absolute;inset:auto 0 0 0;background:var(--blue);opacity:.2;height:var(--f)}
+.sq.sel{outline:3px solid var(--red);outline-offset:2px}
+.big{text-align:center}.big b{display:block;font:700 clamp(44px,8vw,72px)/1 "Patrick Hand";color:var(--blue)}.big span{color:var(--mute);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+nav button,.btn{font:500 16px "Be Vietnam Pro";min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+nav button[aria-selected=true],.btn.pri{background:var(--blue);color:var(--card)}
+.btn.red{border-color:var(--red);color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.vi{color:var(--mute);font-size:14px;margin:0 0 12px}
+.word{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:var(--bg)}
+.word h3{margin:0 0 8px;font-size:20px}.word h3 small{font-weight:400;color:var(--mute);font-size:15px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+td.en{font:20px/1.25 "Patrick Hand";color:var(--blue);white-space:nowrap}
+td .ex{display:block}td .exvi{display:block;color:var(--mute);font-size:14px}
+.cover td.en span,.cover td .ex{filter:blur(6px);cursor:pointer;transition:filter .15s}.cover tr.show td.en span,.cover tr.show td .ex{filter:none}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.spk{background:none;border:0;color:var(--blue);cursor:pointer;font-size:16px;padding:2px 6px;min-height:32px}
+.it{padding:12px 0;border-bottom:1px dashed var(--line)}.it:last-child{border:0}
+.it .p{margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.it .row input{flex:1 1 240px}
+.it.ok input{border-color:var(--blue);background:var(--soft)}
+input[type=text]{font:16px "Be Vietnam Pro";padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.fb{font-size:14px;min-height:20px;margin-top:4px}.model{font-family:"Patrick Hand";font-size:20px;color:var(--red)}
+.okt{color:var(--blue);font-weight:700}.not{color:var(--red);font-weight:700}
+.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.cmp .word{margin:0}
+.flash{border:2px solid var(--blue);border-radius:14px;padding:28px 20px;min-height:200px;display:grid;place-items:center;text-align:center;background:var(--card)}
+.flash .q{font-size:22px;font-weight:500}.flash .a{font:28px/1.3 "Patrick Hand";color:var(--red);margin-top:14px}
+.muted{color:var(--mute);font-size:14px}
+h4{margin:22px 0 4px;font-size:18px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.ribbon{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ph thead{display:none}.ph tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.ph td{border:0;padding:2px 0}td.en{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.sq i{transition:height .4s ease}}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:10px;left:12px;font:500 13px 'Be Vietnam Pro',sans-serif;color:var(--blue);text-decoration:none;z-index:50">&larr; Home</a>
+<div class="wrap">
+  <p class="hand" style="color:var(--blue);font-size:22px;margin:0">Chuyện thường ngày, tiếng Anh nói sao?</p>
+  <h1>Everyday phrases</h1>
+  <p class="sub">48 short phrases for daily life: at home, in the kitchen, at the shop and going out. Study the phrases, then practise saying them in real situations.</p>
+  <section class="hero" aria-label="Progress">
+    <div class="ribbon" id="ribbon"></div>
+    <div class="big"><b id="pct">0%</b><span>of the practice done</span></div>
+  </section>
+  <nav role="tablist" id="tabs">
+    <button data-v="learn" aria-selected="true">Phrases</button>
+    <button data-v="prac">Practice</button>
+    <button data-v="cmp">Don't mix up</button>
+    <button data-v="cards">Memory cards</button>
+  </nav>
+  <main class="panel" id="view"></main>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const T=window.P.TOPICS,CMP=window.P.COMPARE,MIX=window.P.MIX;
+const KEY="phrases-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CON={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","friend's":"friend is","isn't":"is not","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","i'll":"i will","we'll":"we will","i'd":"i would","i've":"i have"};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(please|ok|okay|sure|excuse me)\b/g," ").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim().split(" ").map(w=>CON[w]||w).join(" ").replace(/\bcan not\b/g,"cannot").replace(/\bpicture\b/g,"photo").trim();
+const match=(v,a)=>norm(v)!==""&&a.split("|").some(x=>norm(x)===norm(v));
+let S={ans:{},cards:{}};
+try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l)S=Object.assign(S,l)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let view="learn",sel=0,cover=false,deck=[],flip=false;
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canSpeak="speechSynthesis" in window;
+const spk=t=>canSpeak?`<button class="spk" data-say="${esc(t)}" aria-label="Listen">🔊</button>`:"";
+// practice items per topic, plus the mixed set
+const items=k=>k==="mix"?MIX.map((x,j)=>({key:"m-"+j,q:x[0],a:x[1]})):T[k].words.flatMap(w=>w.q.map((x,j)=>({key:T[k].id+"-"+w.w+"-"+j,q:x[0],a:x[1]})));
+const frac=k=>{const it=items(k);return it.filter(i=>S.ans[i.key]).length/it.length};
+const allPh=T.flatMap(t=>t.words.flatMap(w=>w.ph.map(p=>({vi:p[0],en:p[1],ex:p[2]}))));
+function hero(){
+ document.getElementById("ribbon").innerHTML=T.map((t,k)=>`<button class="sq${k===sel&&view!=="cmp"&&view!=="cards"?" sel":""}" data-go="${k}" style="--f:${Math.round(frac(k)*100)}%"><i></i><b>${k+1}. ${esc(t.t)}</b><span>${esc(t.vi)} · ${Math.round(frac(k)*100)}%</span></button>`).join("");
+ const all=[0,1,2,3,"mix"].flatMap(items),done=all.filter(i=>S.ans[i.key]).length;
+ document.getElementById("pct").textContent=Math.round(done/all.length*100)+"%";
+}
+function learnHTML(){const t=T[sel];
+ return `<h2>${sel+1}. ${esc(t.t)}</h2><p class="vi">${esc(t.vi)}</p>
+ <div class="row"><button class="btn sm${cover?" pri":""}" data-act="cover">${cover?"Show all English":"Cover the English (tự nói trước)"}</button><span class="muted">${cover?"Say the phrase out loud, then tap a row to check.":""}</span></div>
+ ${t.words.map(w=>`<div class="word"><h3>${esc(w.w[0].toUpperCase()+w.w.slice(1))} <small>(${esc(w.vi)})</small></h3>
+ <table class="ph${cover?" cover":""}"><thead><tr><th>Nghĩa</th><th>Phrase</th><th>Example</th></tr></thead><tbody>
+ ${w.ph.map(p=>`<tr data-row><td>${esc(p[0])}</td><td class="en"><span>${esc(p[1])}</span></td><td><span class="ex">${esc(p[2])} ${spk(p[2])}</span><span class="exvi">${esc(p[3])}</span></td></tr>`).join("")}
+ </tbody></table><div class="note">${w.n}</div></div>`).join("")}
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-v2="prac">Practise this topic →</button></div>`}
+function itemHTML(i){const ok=S.ans[i.key];
+ return `<div class="it${ok?" ok":""}" data-key="${esc(i.key)}" data-a="${esc(i.a)}"><div class="p">${esc(i.q)}</div>
+ <div class="row"><input type="text" autocomplete="off" autocapitalize="sentences" placeholder="Type your English sentence" aria-label="${esc(i.q)}"><button class="btn sm pri" data-act="check">Check</button><button class="btn sm" data-act="show">Answer</button></div>
+ <div class="fb">${ok?`<span class="okt">✓ Done.</span> <span class="model">${esc(i.a.split("|")[0])}</span>`:""}</div></div>`}
+function pracHTML(){
+ return `<h2>Practice: ${esc(T[sel].t)}</h2><p class="vi">Đọc tình huống, viết câu tiếng Anh rồi bấm Check. Nói to câu đó trước khi viết.</p>
+ ${items(sel).map(itemHTML).join("")}
+ <h4>Mixed situations</h4><p class="vi">Trả lời tin nhắn và đoán câu hỏi từ lời đáp, dùng cụm từ của cả 4 chủ đề.</p>
+ ${items("mix").map(itemHTML).join("")}
+ <div class="row" style="margin-top:12px"><button class="btn red sm" data-act="reset">Reset this topic</button></div>`}
+function cmpHTML(){
+ return `<h2>Don't mix up</h2><p class="vi">Những cặp tiếng Việt nói giống nhau nhưng tiếng Anh nói khác.</p><div class="cmp">
+ ${CMP.map(c=>`<div class="word"><h3>${esc(c.t)}</h3><table><tbody>${c.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="en">${esc(r[1])}</td></tr>`).join("")}</tbody></table><div class="note">${c.n}</div></div>`).join("")}</div>`}
+function cardsHTML(){
+ if(!deck.length){const due=allPh.map((p,i)=>i).filter(i=>!S.cards[i]);
+  const known=allPh.length-due.length;
+  if(!due.length)return `<h2>Memory cards</h2><p>You know all ${allPh.length} phrases. 🎉</p><button class="btn" data-act="cardsreset">Start the deck again</button>`;
+  return `<h2>Memory cards</h2><p class="vi">Nhìn nghĩa tiếng Việt, nói cụm tiếng Anh, rồi lật thẻ. Thẻ nào chưa nhớ sẽ quay lại.</p><p>${known} of ${allPh.length} phrases known.</p><button class="btn pri" data-act="deal">Start (${Math.min(12,due.length)} cards)</button>${known?` <button class="btn sm" data-act="cardsreset">Reset</button>`:""}`}
+ const p=allPh[deck[0]];
+ return `<h2>Memory cards</h2><p class="muted">${deck.length} left</p><div class="flash"><div><div class="q">${esc(p.vi)}</div>${flip?`<div class="a">${esc(p.en)} ${spk(p.en)}</div><div class="muted">${esc(p.ex)}</div>`:""}</div></div>
+ <div class="row" style="margin-top:12px;justify-content:center">${flip?`<button class="btn red" data-c="no">Not yet</button><button class="btn pri" data-c="ok">I knew it</button>`:`<button class="btn pri" data-act="flip">Show the phrase</button>`}</div>`}
+const V=document.getElementById("view");
+function render(){
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+ V.innerHTML=view==="learn"?learnHTML():view==="prac"?pracHTML():view==="cmp"?cmpHTML():cardsHTML();hero()}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;render()});
+document.getElementById("ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;sel=+b.dataset.go;if(view==="cmp"||view==="cards")view="learn";render();V.scrollIntoView({behavior:"smooth",block:"start"})});
+function check(it){const v=it.querySelector("input").value,a=it.dataset.a,fb=it.querySelector(".fb");if(!v.trim())return;
+ if(match(v,a)){S.ans[it.dataset.key]=true;it.classList.add("ok");fb.innerHTML=`<span class="okt">✓ Right!</span> ${spk(a.split("|")[0])}`;save();hero()}
+ else fb.innerHTML=`<span class="not">Not quite.</span> A good answer: <span class="model">${esc(a.split("|")[0])}</span> ${spk(a.split("|")[0])} <button class="btn sm" data-act="mine">Mine means the same</button>`}
+V.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".it input")){e.preventDefault();check(e.target.closest(".it"))}});
+V.addEventListener("click",e=>{
+ const row=e.target.closest(".cover tr[data-row]");if(row&&!e.target.closest(".spk")){row.classList.toggle("show");return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.say){say(b.dataset.say);return}
+ if(b.dataset.v2){view=b.dataset.v2;render();return}
+ const it=b.closest(".it"),act=b.dataset.act;
+ if(act==="check"){check(it);return}
+ if(act==="show"){const a=it.dataset.a.split("|");it.querySelector(".fb").innerHTML=`<span class="model">${esc(a[0])}</span> ${spk(a[0])}${a.length>1?`<div class="muted">Also OK: ${a.slice(1,3).map(esc).join(" · ")}</div>`:""}`;return}
+ if(act==="mine"){S.ans[it.dataset.key]=true;it.classList.add("ok");it.querySelector(".fb").innerHTML=`<span class="okt">✓ Marked as done.</span>`;save();hero();return}
+ if(act==="cover"){cover=!cover;render();return}
+ if(act==="reset"){for(const i of items(sel))delete S.ans[i.key];save();render();return}
+ if(act==="deal"){deck=allPh.map((p,i)=>i).filter(i=>!S.cards[i]).sort(()=>Math.random()-.5).slice(0,12);flip=false;render();return}
+ if(act==="flip"){flip=true;render();return}
+ if(act==="cardsreset"){S.cards={};deck=[];save();render();return}
+ if(b.dataset.c){const i=deck.shift();if(b.dataset.c==="ok")S.cards[i]=1;else deck.push(i);flip=false;save();render();return}
+});
+render();
+}
+</script>
+</body>
+</html>
